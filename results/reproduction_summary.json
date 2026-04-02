@@ -1,0 +1,104 @@
+{
+  "paper": "Lakshminarayanan et al. 2017 - Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+  "arxiv": "1612.01474",
+  "venue": "NeurIPS 2017",
+  "reproduction_tier": 3,
+  "architecture": "ResNet20",
+  "dataset": "CIFAR-10",
+  "ood_dataset": "SVHN",
+  "framework": "PyTorch",
+  "ensemble_results": {
+    "Vanilla M=1": {
+      "accuracy": 89.62000012397766,
+      "nll": 0.5062756538391113,
+      "brier": 0.17239195108413696,
+      "ece": 0.07028752565383911,
+      "mean_member_acc": 89.62000012397766,
+      "member_accs": [
+        89.62000012397766
+      ]
+    },
+    "Vanilla M=2": {
+      "accuracy": 91.36999845504761,
+      "nll": 0.3245334029197693,
+      "brier": 0.1326935589313507,
+      "ece": 0.02518363669514656,
+      "mean_member_acc": 89.83500003814697,
+      "member_accs": [
+        89.62000012397766,
+        90.04999995231628
+      ]
+    },
+    "Vanilla M=3": {
+      "accuracy": 91.79999828338623,
+      "nll": 0.28037288784980774,
+      "brier": 0.1212427020072937,
+      "ece": 0.020655401051044464,
+      "mean_member_acc": 89.76999918619792,
+      "member_accs": [
+        89.62000012397766,
+        90.04999995231628,
+        89.6399974822998
+      ]
+    },
+    "Adversarial M=1": {
+      "accuracy": 86.57000064849854,
+      "nll": 0.393975168466568,
+      "brier": 0.19258177280426025,
+      "ece": 0.018494628369808197,
+      "mean_member_acc": 86.57000064849854,
+      "member_accs": [
+        86.57000064849854
+      ]
+    },
+    "Adversarial M=2": {
+      "accuracy": 87.77999877929688,
+      "nll": 0.35875096917152405,
+      "brier": 0.1763513684272766,
+      "ece": 0.009311430156230927,
+      "mean_member_acc": 86.49500012397766,
+      "member_accs": [
+        86.57000064849854,
+        86.41999959945679
+      ]
+    },
+    "Adversarial M=3": {
+      "accuracy": 87.90000081062317,
+      "nll": 0.3463907539844513,
+      "brier": 0.1710681915283203,
+      "ece": 0.011561552062630653,
+      "mean_member_acc": 86.55666708946228,
+      "member_accs": [
+        86.57000064849854,
+        86.41999959945679,
+        86.68000102043152
+      ]
+    }
+  },
+  "ood_results": {
+    "Vanilla": {
+      "auroc": 0.9091278042409343,
+      "in_dist_entropy_mean": 0.1671094447374344,
+      "in_dist_entropy_std": 0.31313297152519226,
+      "ood_entropy_mean": 0.7891539335250854,
+      "ood_entropy_std": 0.33415958285331726
+    },
+    "Adversarial": {
+      "auroc": 0.8736852873386602,
+      "in_dist_entropy_mean": 0.3653431236743927,
+      "in_dist_entropy_std": 0.4460253417491913,
+      "ood_entropy_mean": 1.0604164600372314,
+      "ood_entropy_std": 0.335270494222641
+    }
+  },
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "initial_lr": 0.001,
+    "lr_schedule": "step decay at [80, 120, 160, 180]",
+    "batch_size": 128,
+    "epochs": 200,
+    "adversarial_epsilon": 0.01,
+    "adversarial_method": "FGSM"
+  },
+  "fort2019_models_reused": true
+}
